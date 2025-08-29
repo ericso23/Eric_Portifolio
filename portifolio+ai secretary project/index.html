@@ -1,0 +1,312 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Niyonsenga Eric - Portfolio</title>
+  <!-- Font Awesome -->
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <style>
+    *{margin:0;padding:0;box-sizing:border-box}
+    body{
+      font-family:'Arial',sans-serif;
+      line-height:1.6;
+      background:linear-gradient(135deg,#667eea,#764ba2);
+      color:#333;
+    }
+    .container{max-width:1200px;margin:auto;padding:0 20px;}
+    header{
+      background:rgba(0,0,255,.4);
+      backdrop-filter:blur(10px);
+      position:fixed;width:100%;top:0;z-index:1000;padding:1rem 0;
+    }
+    nav{display:flex;justify-content:space-between;align-items:center;}
+    .logo{font-size:1.5rem;font-weight:bold;color:white;}
+    .nav-links{display:flex;list-style:none;gap:2rem;}
+    .nav-links a{color:white;text-decoration:none;transition:.3s;}
+    .nav-links a:hover{transform:translateY(-2px);text-shadow:0 4px 8px rgba(0,0,0,.3);}
+
+    main{margin-top:90px;}
+    section{
+      background:white;
+      margin:3rem 0;
+      padding:4rem 2rem;
+      border-radius:20px;
+      box-shadow:0 20px 40px rgba(0,0,0,.08);
+      color:#333;
+    }
+    h2{text-align:center;margin-bottom:2rem;font-size:2.5rem;color:#333;position:relative;}
+    h2:after{
+      content:'';position:absolute;bottom:-10px;left:50%;transform:translateX(-50%);
+      width:50px;height:3px;background:linear-gradient(135deg,#667eea,#764ba2);border-radius:2px;
+    }
+
+    /* Hero section */
+    .hero{
+      display:flex;align-items:center;justify-content:space-between;
+      gap:2rem;background:linear-gradient(135deg,#ff6b6b,#ffa500);color:white;
+      padding:5rem 2rem;border-radius:20px;flex-wrap:wrap;
+      margin:3rem 0;
+    }
+    .hero-text{flex:1;min-width:280px;}
+    .hero-text h1{font-size:2.8rem;margin-bottom:1rem;}
+    .hero-text p{font-size:1.2rem;margin-bottom:2rem;max-width:500px;}
+    .hero-buttons{display:flex;gap:1rem;flex-wrap:wrap;}
+    .btn{
+      background:white;color:#ff6b6b;padding:0.9rem 1.5rem;
+      border:none;border-radius:50px;font-size:1rem;font-weight:bold;
+      text-decoration:none;cursor:pointer;transition:.3s;
+    }
+    .btn:hover{background:#ffe0e0;transform:translateY(-2px);}
+    .btn-outline{background:transparent;border:2px solid white;color:white;}
+    .btn-outline:hover{background:white;color:#ff6b6b;}
+    .hero-img{flex:1;text-align:center;min-width:280px;}
+    .hero-img img{max-width:320px;border-radius:50%;border:5px solid white;
+      box-shadow:0 10px 20px rgba(0,0,0,.3);}
+    img-eric{
+      width: 100%;
+      height: 4rem;
+    }
+    /* Projects */
+    .projects-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));
+      gap:2rem;}
+    .project-card{
+      background:linear-gradient(135deg,#ff9a9e,#fecfef);
+      padding:2rem;border-radius:15px;text-align:center;transition:.3s;color:white;
+    }
+    .project-card:hover{transform:translateY(-10px) scale(1.05);
+      box-shadow:0 20px 40px rgba(0,0,0,.2);}
+    iframe{width:100%;max-width:700px;height:400px;border:none;border-radius:15px;}
+
+    /* Contact */
+    .contact-form{display:grid;gap:1rem;max-width:600px;margin:auto;}
+    .form-group{display:flex;flex-direction:column;}
+    .form-group label{margin-bottom:.5rem;font-weight:bold;}
+    .form-group input,.form-group textarea{
+      padding:1rem;border:2px solid #e1e1e1;
+      border-radius:10px;font-size:1rem;
+    }
+    .form-group input:focus,.form-group textarea:focus{
+      border-color:#667eea;
+      box-shadow:0 0 10px rgba(102,126,234,.2);outline:none;
+    }
+
+    /* Footer */
+    footer{
+      background:rgba(0,0,0,.9);color:white;text-align:center;
+      padding:2rem 1rem;margin-top:3rem;
+    }
+    .social-icons{margin-top:1rem;display:flex;justify-content:center;gap:1.5rem;}
+    .social-icons a{color:white;font-size:1.6rem;transition:.3s;}
+    .social-icons a:hover{color:#ff6b6b;transform:translateY(-3px);}
+
+    @media(max-width:768px){
+      .hero{flex-direction:column;text-align:center;}
+      .hero-text h1{font-size:2.2rem;}
+    }
+
+    /* AI Secretary widget */
+    .ai-secretary{
+      position:fixed;bottom:20px;right:20px;width:350px;max-height:500px;
+      background:white;border-radius:12px;box-shadow:0 4px 12px rgba(0,0,0,.2);
+      display:flex;flex-direction:column;font-size:14px;z-index:2000;
+    }
+    .ai-header{background:#333;color:#fff;padding:10px;text-align:center;font-weight:bold;border-radius:12px 12px 0 0;}
+    .ai-tabs{display:flex;border-bottom:1px solid #ddd;}
+    .ai-tabs button{flex:1;padding:8px;border:none;background:#f9f9f9;cursor:pointer;font-size:13px;}
+    .ai-tabs button.active{background:#fff;border-bottom:2px solid #333;font-weight:bold;}
+    .ai-body{flex:1;overflow-y:auto;padding:10px;}
+    .chat-msg{margin:5px 0;padding:8px 10px;border-radius:10px;max-width:80%;}
+    .chat-msg.user{background:#333;color:#fff;margin-left:auto;}
+    .chat-msg.bot{background:#eee;}
+    .ai-input{display:flex;border-top:1px solid #ddd;}
+    .ai-input input{flex:1;border:none;padding:10px;font-size:14px;}
+    .ai-input button{border:none;background:#333;color:#fff;padding:0 15px;cursor:pointer;}
+
+    /* Custom scrollbar */
+    .ai-body::-webkit-scrollbar { width:6px; }
+    .ai-body::-webkit-scrollbar-thumb { background:#aaa; border-radius:3px; }
+    .ai-body::-webkit-scrollbar-track { background:#f1f1f1; }
+  </style>
+</head>
+<body>
+  <header>
+    <nav class="container">
+      <div class="logo">Niyonsenga Eric</div>
+      <ul class="nav-links">
+        <li><a href="#home">Home</a></li>
+        <li><a href="#about">About</a></li>
+        <li><a href="#projects">Projects</a></li>
+        <li><a href="#intro">Intro Video</a></li>
+        <li><a href="#contact">Contact</a></li>
+      </ul>
+    </nav>
+  </header>
+
+  <main class="container">
+    <!-- Hero -->
+    <section id="home" class="hero">
+      <div class="hero-text">
+        <h1>I am Eric,<br>Graphic Designer & UI/UX Designer</h1>
+        <p>I craft engaging visuals and intuitive digital experiences. With a passion for design and detail, I help brands communicate clearly and beautifully.</p>
+        <div class="hero-buttons">
+          <a href="#projects" class="btn">See My Work</a>
+          <a href="https://drive.google.com/your-cv-link" target="_blank" class="btn btn-outline">📄 Download CV</a>
+        </div>
+      </div>
+      <div class="hero-img">
+        <img src="Eric-removebg-preview.png" class="img-eric" alt="Eric Profile Picture">
+      </div>
+    </section>
+
+    <!-- About -->
+    <section id="about">
+      <h2>About Me</h2>
+      <p style="text-align:center;max-width:700px;margin:auto;">
+        Hi! I'm Eric, a passionate designer with a love for creating visually compelling and meaningful experiences. My goal is to combine creativity with strategy to craft designs that truly connect with people.
+      </p>
+    </section>
+
+    <!-- Projects -->
+    <section id="projects">
+      <h2>Projects</h2>
+      <div class="projects-grid">
+        <div class="project-card"><h3>🎨 Branding Project</h3><p>Complete brand identity design for a startup.</p></div>
+        <div class="project-card"><h3>💻 Web Design</h3><p>Responsive portfolio site built with HTML, CSS & JS.</p></div>
+        <div class="project-card"><h3>📊 Data Visualization</h3><p>Infographics & dashboards for marketing campaigns.</p></div>
+      </div>
+    </section>
+
+    <!-- Intro Video -->
+    <section id="intro">
+      <h2>Introduction Video</h2>
+      <div style="text-align:center;">
+        <iframe src="https://www.youtube.com/embed/YwrUoNTqfJM?si=CiITjvghA254yUGl" allowfullscreen></iframe>
+      </div>
+    </section>
+
+    <!-- Contact -->
+    <section id="contact">
+      <h2>Contact Me</h2>
+      <form class="contact-form" onsubmit="handleSubmit(event)">
+        <div class="form-group">
+          <label for="name">Full Name *</label>
+          <input type="text" id="name" required/>
+        </div>
+        <div class="form-group">
+          <label for="email">Email *</label>
+          <input type="email" id="email" required/>
+        </div>
+        <div class="form-group">
+          <label for="message">Message *</label>
+          <textarea id="message" rows="6" required></textarea>
+        </div>
+        <button type="submit" class="btn">Send Message 📧</button>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    <p>© 2025 Niyonsenga Eric | All Rights Reserved</p>
+    <div class="social-icons">
+      <a href="https://facebook.com" target="_blank"><i class="fab fa-facebook"></i></a>
+      <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+      <a href="https://instagram.com" target="_blank"><i class="fab fa-instagram"></i></a>
+      <a href="https://x.com" target="_blank"><i class="fab fa-x-twitter"></i></a>
+      <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+      <a href="https://youtube.com" target="_blank"><i class="fab fa-youtube"></i></a>
+    </div>
+  </footer>
+
+  <!-- AI Secretary -->
+  <div class="ai-secretary">
+    <div class="ai-header">AI Secretary</div>
+    <div class="ai-tabs">
+      <button class="active" data-tab="chat">Chat</button>
+      <button data-tab="schedule">Schedule</button>
+      <button data-tab="inbox">Inbox</button>
+      <button data-tab="owner">Owner</button>
+    </div>
+    <div class="ai-body" id="chatTab"></div>
+    <div class="ai-body" id="scheduleTab" style="display:none;">
+      <p>No events scheduled.</p>
+    </div>
+    <div class="ai-body" id="inboxTab" style="display:none;">
+      <p>No new messages.</p>
+    </div>
+    <div class="ai-body" id="ownerTab" style="display:none;">
+      <p>Owner's dashboard.</p>
+    </div>
+    <div class="ai-input">
+      <input type="text" id="chatInput" placeholder="Type a message...">
+      <button id="sendBtn">Send</button>
+    </div>
+  </div>
+
+  <script>
+    function handleSubmit(e){
+      e.preventDefault();
+      alert("Thanks for reaching out! I'll get back to you soon.");
+      e.target.reset();
+    }
+
+    // Tab switching
+    document.querySelectorAll(".ai-tabs button").forEach(btn=>{
+      btn.addEventListener("click", ()=>{
+        document.querySelectorAll(".ai-tabs button").forEach(b=>b.classList.remove("active"));
+        btn.classList.add("active");
+        document.querySelectorAll(".ai-body").forEach(tab=>tab.style.display="none");
+        document.getElementById(btn.dataset.tab+"Tab").style.display="block";
+      });
+    });
+
+    // Chat system
+    const chatTab = document.getElementById("chatTab");
+    const input = document.getElementById("chatInput");
+    const sendBtn = document.getElementById("sendBtn");
+    let messages = [], schedule = [], inbox = [];
+
+    function addMessage(text, sender="bot") {
+      const msg = document.createElement("div");
+      msg.className = "chat-msg " + sender;
+      msg.textContent = text;
+      chatTab.appendChild(msg);
+      chatTab.scrollTop = chatTab.scrollHeight;
+    }
+
+    sendBtn.onclick = () => {
+      if(input.value.trim() !== "") {
+        const userMsg = input.value.trim();
+        addMessage(userMsg, "user");
+        // Simple AI responses
+        if(userMsg.toLowerCase().includes("appointment")){
+          addMessage("Got it ✅ Please provide a date & time for your appointment.");
+          schedule.push("Appointment request: " + userMsg);
+          document.getElementById("scheduleTab").innerHTML = "<ul>" + schedule.map(s=>"<li>"+s+"</li>").join("") + "</ul>";
+        } else if(userMsg.toLowerCase().includes("message")){
+          addMessage("Sure! I'll save your message for Eric.");
+          inbox.push(userMsg);
+          document.getElementById("inboxTab").innerHTML = "<ul>" + inbox.map(m=>"<li>"+m+"</li>").join("") + "</ul>";
+        } else {
+          addMessage("This is Eric's AI Secretary 🤖. You can ask about Eric, leave a message, or schedule an appointment.");
+        }
+        input.value = "";
+      }
+    };
+
+    input.addEventListener("keypress", e=>{
+      if(e.key==="Enter") sendBtn.click();
+    });
+
+    // Owner view shows stored items
+    setInterval(()=>{
+      document.getElementById("ownerTab").innerHTML = `
+        <h4>Saved Messages</h4>
+        <ul>${inbox.map(m=>"<li>"+m+"</li>").join("")}</ul>
+        <h4>Appointments</h4>
+        <ul>${schedule.map(s=>"<li>"+s+"</li>").join("")}</ul>
+      `;
+    },2000);
+  </script>
+</body>
+</html>
